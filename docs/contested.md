@@ -10,13 +10,15 @@ choices and limits in this benchmark that a reasonable reader could assess diffe
 
 in 11 robustness tasks Opus returned null for a known value: 7 refusals and 4 incomplete answers. the gold expected the observed value to be copied alongside either status. this is why Opus scores 39 / 50 on exact fields in the robustness group against 49 for Qwen. these are conservative answers, not invented numbers. accepting those null substitutions for both statuses would raise Opus's exact-field total from 189 / 200 to 200 / 200. accepting only the 7 refusals would give 196 / 200. citations and status would still be scored separately.
 
-## 3. explanations: 50 answers, one grader, not independent
+## 3. explanations: 50 answers, original grader, not independent
 
 the 19 / 50 and 36 / 50 explanation scores come from a written rubric applied by the AI coding session that ran the benchmark, not by an independent human. the grader is itself a language model, so self-preference toward one model's style is a real risk. an identity-masked re-grade gave 35 for Opus and 19 for Qwen; one Opus answer was raised to pass after unmasking, which makes it 36. the reviewer had already seen the original results, so masking was limited. treat these two numbers as indicative. an independent human grade of the 100 explanation answers is the open fix.
 
-## 4. one comparison model, one run each
+a second AI-session grader reviewed identity-masked answers and froze all grades before opening the identity mapping or original per-answer grades. it gave Qwen 19 / 50 and Opus 44 / 50, versus 19 and 36 originally: 92% agreement across the 100 model answers, Cohen's kappa 0.836. all eight disagreements raised Opus answers: four burn/spend comparisons with coverage caveats and four bells-held thresholds whose numbers were in JSON values. the explanation gap holds, but the exact Opus count depends on rubric interpretation. the grader had seen the published aggregate scores in the required reading, and style could suggest identity. this is a second AI review, not an independent human review; a human grade remains open.
 
-one small local model against one frontier model, one final run each. Qwen ran at temperature 0 with seed 0. Opus ran at temperature 0.4, the client default, with no seed sent, so its run-to-run variance is not measured. the temperatures were not matched; a matched rerun is open. the saved wider comparison has a partial hosted-model run, but no additional model completed. 8-bit weights and Qwen's thinking mode were not run.
+## 4. original comparison: one local model, one final run each
+
+one small local model against one frontier model, one final run each. Qwen ran at temperature 0 with seed 0. Opus ran at temperature 0.4, the client default, with no seed sent, so its run-to-run variance is not measured. the temperatures were not matched; a matched rerun is open. the saved wider comparison has a partial hosted-model run, but no additional model completed in that comparison. 8-bit weights were not run. Qwen's thinking mode ran once after release, on LM Studio with max 4096 output tokens: 170 / 200 complete answers against 154 without thinking, in the [community table](../README.md#community-results); its explanations were not graded.
 
 ## 5. prompt tuned on an Opus-only pilot
 

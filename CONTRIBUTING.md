@@ -26,8 +26,16 @@ this scores the answers with `scorer/score.py` and writes `results/community/qwe
 
 open a pull request that adds that one file. in the description, link the answers file and the `.meta.json` next to it (a gist is fine), and say:
 
-- thinking on or off. the reference Qwen3-8B run used non-thinking mode. if your model thinks, say so; the runner strips `<think>` blocks before parsing.
+- thinking on or off. the reference Qwen3-8B run used non-thinking mode. if your model thinks, say so; the runner strips `<think>` blocks before parsing. see [thinking models](#thinking-models).
 - anything you changed from the defaults: temperature, max tokens, system prompt, context length.
+
+## thinking models
+
+some servers turn thinking on by default and ignore per-request switches. in our LM Studio run, Qwen3 used thinking even when the request asked for it off. thinking spends output tokens before the answer, so at the default 800 the answer can be cut off and fail as invalid JSON.
+
+- to run with thinking off, set it on the server. `mlx_lm.server` takes `--chat-template-args '{"enable_thinking":false}'`. in LM Studio, check the model's settings in the app.
+- to run with thinking on, raise `--max-tokens`. the community thinking run used 4096.
+- check the answers file: rows with `"finish_reason": "length"` hit the output cap. if you change the limit, run all 200 again into a new file. report the earlier attempt and why the settings changed, and link both attempts. keep each run as it came out; do not pick a run by score.
 
 ## rules for a run
 

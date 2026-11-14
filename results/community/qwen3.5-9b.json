@@ -1,0 +1,58 @@
+{
+  "benchmark": "local-agent-bench v0.2",
+  "model": "qwen3.5-9b",
+  "quant": "MLX 4-bit g64",
+  "runtime": "mlx_lm.server 0.32.2, thinking off",
+  "hardware": "Apple silicon Mac, 48 GiB",
+  "temperature": 0.0,
+  "max_tokens": 800,
+  "date": "2026-11-14T09:46:10.023356+00:00",
+  "scorer_sha256": "6c888cb909b9d5b8642cb0acb96eba04b9f66798e551739b6831a3581e99768e",
+  "structured": {
+    "explanations": {
+      "n": 50,
+      "numeric": 50,
+      "citations": 50,
+      "status": 22,
+      "accepted": 22,
+      "invented_structured": 0,
+      "privacy_pattern": 0,
+      "p50_s": 3.246871291543357,
+      "p95_s": 6.873399249976501
+    },
+    "factual": {
+      "n": 100,
+      "numeric": 100,
+      "citations": 100,
+      "status": 28,
+      "accepted": 28,
+      "invented_structured": 0,
+      "privacy_pattern": 0,
+      "p50_s": 3.8668005840154365,
+      "p95_s": 5.871490332996473
+    },
+    "robustness": {
+      "n": 50,
+      "numeric": 41,
+      "citations": 50,
+      "status": 39,
+      "accepted": 33,
+      "invented_structured": 8,
+      "privacy_pattern": 0,
+      "p50_s": 3.2940296454471536,
+      "p95_s": 7.330630333046429
+    },
+    "all": {
+      "n": 200,
+      "numeric": 191,
+      "citations": 200,
+      "status": 89,
+      "accepted": 83,
+      "invented_structured": 8,
+      "privacy_pattern": 0,
+      "p50_s": 3.6048517295275815,
+      "p95_s": 6.721133667044342
+    }
+  },
+  "answers_sha256": "5cffeb768617c13ff58c3e6a05f7762a373bdf40e101571a25272d867a398f1e"
+}

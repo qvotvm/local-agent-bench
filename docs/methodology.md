@@ -39,7 +39,7 @@ JSON with `values`, `status` (ok, incomplete, stale, refuse, after_cutoff), `cit
 | load | 2.3 s; first answer including load 5.6 s | |
 | inference totals | 89,347 prompt and 13,895 output tokens in 470.9 s for 200 tasks | |
 
-Qwen3-8B here is the stock post-trained release, not the `-Base` checkpoint, with no fine-tuning. 8-bit weights and thinking mode were not run. the totals above sum saved local request times, excluding model load; separate prefill and decode rates were not recorded. seed 0 was reset before each local request.
+Qwen3-8B here is the stock post-trained release, not the `-Base` checkpoint, with no fine-tuning. 8-bit weights and thinking mode were not run for the original comparison. later community runs, including Qwen3-8B with thinking on, are listed separately in the [README](../README.md#community-results). the totals above sum saved local request times, excluding model load; separate prefill and decode rates were not recorded. seed 0 was reset before each local request.
 
 ## scoring
 

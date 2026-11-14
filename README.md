@@ -73,22 +73,26 @@ any OpenAI-compatible server works: ollama, llama.cpp, LM Studio, vLLM, `mlx_lm.
 
 ## community results
 
-none yet. structured scores only, self-reported hardware, rescored by us from the linked answers before a row goes in.
+structured scores only, out of 200, self-reported hardware, rescored by us from the linked answers before a row goes in. the first rows are our own runs after release, with `scorer/run.py`; their answers files and generation metadata are published with the [v0.2.0 release](https://github.com/qvotvm/local-agent-bench/releases/tag/v0.2.0).
 
 | model | quant | runtime | hardware | complete | numeric | citations | status | p50 |
 |---|---|---|---|---:|---:|---:|---:|---:|
+| Qwen3-8B, thinking on | MLX 4-bit g128 | LM Studio 0.4.25, max 4096 tokens | Apple silicon Mac, 48 GiB | 170 | 194 | 193 | 183 | 10.4 s |
+| Qwen3.5-9B, thinking off | MLX 4-bit g64 | mlx_lm.server 0.32.2 | Apple silicon Mac, 48 GiB | 83 | 191 | 200 | 89 | 3.6 s |
+
+Qwen3.5-9B copied values and citations well but marked 66 historical questions "stale", a status the prompt reserves for questions about now.
 
 ## limits
 
 - fixed-retrieval question answering. tool choice was not tested.
 - few independent days: 158 distinct facts after deduplicating repeated specification rules, 14 snapshot days, 16 task date groups. not enough to claim one model is better in general.
-- explanations graded by an AI session against our own rubric, not by an independent human. a masked re-grade gave 35 for Opus. indicative only.
-- one run per model. temperature 0 vs 0.4 (client default), not matched; no seed sent for Opus. Opus served through the Venice API, and its latency includes network overhead.
+- explanations graded by an AI session against our own rubric, not by an independent human. a masked re-grade gave 35 for Opus; a second AI-session review gave 44. see [the grading limits](docs/contested.md#3-explanations-50-answers-original-grader-not-independent). indicative only.
+- the original comparison uses one final run per model. temperature 0 vs 0.4 (client default), not matched; no seed sent for Opus. Opus served through the Venice API, and its latency includes network overhead.
 - Qwen ran as the MLX 4-bit build, not full precision.
 - the prompt was revised after a pilot with 17 completed attempts on Opus only.
 - a SQL formatter that knows each task's intent passes all 200 structured checks, so those rows measure copy fidelity and status choice.
 - all 11 of Opus's numeric misses are nulls next to a refusal (7) or an incomplete answer (4), which the gold penalises.
-- stock model only, no fine-tuning. one local model tested. a wider comparison was started and did not finish, so it is not reported.
+- stock models only, no fine-tuning. the original comparison tested one local model. later community runs are listed separately; an earlier wider comparison did not finish.
 - the settlement data comes from quotum, the authors' own project.
 
 ## break it
