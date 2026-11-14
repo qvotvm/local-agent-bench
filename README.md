@@ -80,7 +80,7 @@ structured scores only, out of 200, self-reported hardware, rescored by us from 
 | Qwen3-8B, thinking on | MLX 4-bit g128 | LM Studio 0.4.25, max 4096 tokens | Apple silicon Mac, 48 GiB | 170 | 194 | 193 | 183 | 10.4 s |
 | Qwen3.5-9B, thinking off | MLX 4-bit g64 | mlx_lm.server 0.32.2 | Apple silicon Mac, 48 GiB | 83 | 191 | 200 | 89 | 3.6 s |
 
-Qwen3.5-9B copied values and citations well but marked 66 historical questions "stale", a status the prompt reserves for questions about now.
+Qwen3.5-9B copied values and citations well but marked 66 historical questions "stale", a status the prompt reserves for questions about now. on the same 66 tasks Qwen3-8B and Opus answered "stale" 0 times.
 
 ## limits
 
