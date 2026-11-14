@@ -46,6 +46,8 @@ some servers turn thinking on by default and ignore per-request switches. in our
 
 we check each PR by rescoring your answers file. if the scores match, the row goes into the community table in the README.
 
+your row goes in with your name: put the X or GitHub handle for the `by` column in the PR description.
+
 ## corrections
 
 a scoring bug, a wrong gold answer, a fairer setting: open an issue with the task id and what you think is wrong. accepted corrections go in [docs/contested.md](docs/contested.md) and a new version. old numbers stay.

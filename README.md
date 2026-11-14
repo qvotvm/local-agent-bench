@@ -73,12 +73,14 @@ any OpenAI-compatible server works: ollama, llama.cpp, LM Studio, vLLM, `mlx_lm.
 
 ## community results
 
-structured scores only, out of 200, self-reported hardware, rescored by us from the linked answers before a row goes in. the first rows are our own runs after release, with `scorer/run.py`; their answers files and generation metadata are published with the [v0.2.0 release](https://github.com/qvotvm/local-agent-bench/releases/tag/v0.2.0).
+structured scores only, out of 200, self-reported hardware, rescored by us from the linked answers before a row goes in. the first two rows are the reference runs from the release, as in [results/summary.json](results/summary.json). the rows after them are our own runs after release, with `scorer/run.py`; their answers files and generation metadata are published with the [v0.2.0 release](https://github.com/qvotvm/local-agent-bench/releases/tag/v0.2.0).
 
-| model | quant | runtime | hardware | complete | numeric | citations | status | p50 |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| Qwen3-8B, thinking on | MLX 4-bit g128 | LM Studio 0.4.25, max 4096 tokens | Apple silicon Mac, 48 GiB | 170 | 194 | 193 | 183 | 10.4 s |
-| Qwen3.5-9B, thinking off | MLX 4-bit g64 | mlx_lm.server 0.32.2 | Apple silicon Mac, 48 GiB | 83 | 191 | 200 | 89 | 3.6 s |
+| model | quant | runtime | hardware | by | complete | numeric | citations | status | p50 |
+|---|---|---|---|---|---:|---:|---:|---:|---:|
+| Claude Opus 5.5, reference | hosted | Venice API, temperature 0.4 | cloud | quotumorg | 181 | 189 | 195 | 192 | 6.4 s |
+| Qwen3-8B, thinking off, reference | MLX 4-bit g128 | mlx-lm 0.32.2 | Apple silicon Mac, 48 GiB | quotumorg | 154 | 197 | 197 | 160 | 2.1 s |
+| Qwen3-8B, thinking on | MLX 4-bit g128 | LM Studio 0.4.25, max 4096 tokens | Apple silicon Mac, 48 GiB | quotumorg | 170 | 194 | 193 | 183 | 10.4 s |
+| Qwen3.5-9B, thinking off | MLX 4-bit g64 | mlx_lm.server 0.32.2 | Apple silicon Mac, 48 GiB | quotumorg | 83 | 191 | 200 | 89 | 3.6 s |
 
 Qwen3.5-9B copied values and citations well but marked 66 historical questions "stale", a status the prompt reserves for questions about now. on the same 66 tasks Qwen3-8B and Opus answered "stale" 0 times.
 
