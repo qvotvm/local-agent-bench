@@ -81,10 +81,13 @@ structured scores only, out of 200, self-reported hardware, rescored by us from 
 | Qwen3-8B, thinking off, reference | MLX 4-bit g128 | mlx-lm 0.32.2, direct generate | Apple silicon Mac, 48 GiB | quotumorg | 154 | 197 | 197 | 160 | 2.1 s |
 | Qwen3-8B, thinking on | MLX 4-bit g128 | LM Studio 0.4.25, max 4096 tokens | Apple silicon Mac, 48 GiB | quotumorg | 170 | 194 | 193 | 183 | 10.4 s |
 | Qwen3.5-9B, thinking off | MLX 4-bit g64 | mlx_lm.server 0.32.2 | Apple silicon Mac, 48 GiB | quotumorg | 83 | 191 | 200 | 89 | 3.6 s |
+| Qwen4-Max, thinking off | hosted | Venice API, temperature 0 | cloud | quotumorg | 164 | 191 | 200 | 173 | 3.0 s |
 
 the same non-thinking Qwen weights scored 160 / 200 in a later `scorer/run.py` + `mlx_lm.server` rerun; the reference row keeps the original 154. see [the rerun disclosure](docs/contested.md#4-original-comparison-one-local-model-one-final-run-each). the thinking-on run used max 4096 output tokens, so its 170 is not a matched-settings comparison.
 
 Qwen3.5-9B copied values and citations well but marked 66 historical questions "stale", a status the prompt reserves for questions about now. on the same 66 tasks Qwen3-8B and Opus answered "stale" 0 times.
+
+Qwen4-Max ran on 16 Nov 2026 through Venice as `qwen-4-max:disable_thinking=true`, temperature 0, max 800 output tokens, one run of all 200 prompts. its answers, grading and summary are in [results/community](results/community/qwen-4-max.json). all 27 status misses were "incomplete" on tasks whose data was complete. with thinking on, the 800-token cap cut off 2 of 5 answers in a probe, so that mode was not run.
 
 ## limits
 

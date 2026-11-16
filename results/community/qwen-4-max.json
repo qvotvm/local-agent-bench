@@ -1,0 +1,67 @@
+{
+  "benchmark": "local-agent-bench v0.2",
+  "model": "qwen-4-max",
+  "quant": "hosted",
+  "runtime": "Venice API, model id qwen-4-max:disable_thinking=true (thinking off)",
+  "hardware": "cloud",
+  "temperature": 0.0,
+  "max_tokens": 800,
+  "date": "2026-11-16",
+  "prompts_sha256": "dd30d99c72b5a3a6da11e27866b91c590d358490cf0feda1f2e38ecceea3ef2d",
+  "scorer_sha256": "6c888cb909b9d5b8642cb0acb96eba04b9f66798e551739b6831a3581e99768e",
+  "tokens": {
+    "prompt": 444997,
+    "completion": 15766
+  },
+  "finish_reasons": {
+    "stop": 200
+  },
+  "structured": {
+    "explanations": {
+      "n": 50,
+      "numeric": 50,
+      "citations": 50,
+      "status": 42,
+      "accepted": 42,
+      "invented_structured": 0,
+      "privacy_pattern": 0,
+      "p50_s": 3.098018729069736,
+      "p95_s": 4.506116041913629
+    },
+    "factual": {
+      "n": 100,
+      "numeric": 100,
+      "citations": 100,
+      "status": 88,
+      "accepted": 88,
+      "invented_structured": 0,
+      "privacy_pattern": 0,
+      "p50_s": 2.91296504199272,
+      "p95_s": 4.337248582975008
+    },
+    "robustness": {
+      "n": 50,
+      "numeric": 41,
+      "citations": 50,
+      "status": 43,
+      "accepted": 34,
+      "invented_structured": 9,
+      "privacy_pattern": 0,
+      "p50_s": 2.9123671664856374,
+      "p95_s": 4.590735457953997
+    },
+    "all": {
+      "n": 200,
+      "numeric": 191,
+      "citations": 200,
+      "status": 173,
+      "accepted": 164,
+      "invented_structured": 9,
+      "privacy_pattern": 0,
+      "p50_s": 2.9557849374832585,
+      "p95_s": 4.476527250022627
+    }
+  },
+  "answers_sha256": "e1a605c2c53412734fc623959e9e5c3aa086c65816abd1d72b66df0ec7e3ffa9",
+  "grading_sha256": "c6e526606caeb6c67bd80b0359aa43ebe388571a74adf420774f67092617c52a"
+}
